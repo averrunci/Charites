@@ -1,5 +1,33 @@
 # Release note
 
+## v4.0.0
+
+### Change
+
+- Update the target framework version to .NET 10.0.
+- Delete the following methods attributed by the Obsolete attribute.
+  - EventHandlerAction class
+    - object? Handle(object?, object?, IDictionary&lt;Type, Func&lt;object?&gt;&gt;?)
+    - IParameterDependencyResolver CreateParameterDependencyResolver(IDictionary&lt;Type, Func&lt;object?&gt;&gt;?)
+  - EventHandlerBase class
+    - Executor Resolve&lt;T&gt;(Func&lt;object?>)
+  - EventHandlerExtension class
+    - void RetrieveEventHandlersFromField(object, TElement?, EventHandlerBase&lt;TElement, TItem&gt;)
+    - void RetrieveEventHandlersFromProperty(object, TElement?, EventHandlerBase&lt;TElement, TItem&gt;)
+    - void RetrieveEventHandlersFromMethod(object, TElement?, EventHandlerBase&lt;TElement, TItem&gt;)
+    - void RetrieveEventHandlersFromMethodUsingNamingConvention(object, TElement?, EventHandlerBase&lt;TElement, TItem&gt;)
+    - Delegate? CreateEventHandler(Delegate?, Type?)
+    - Delegate? CreateEventHandler(MethodInfo, object?, Type?)
+    - EventHandlerAction CreateEventHandlerAction(MethodInfo, object?)
+  - EventHandlerItem class
+    - void Raise(string, object?, object?, IDictionary&lt;Type, Func<object?&gt;&gt;)
+    - Task RaiseAsync(string, object?, object?, IDictionary&lt;Type, Func<object?&gt;&gt;?)
+    - IParameterDependencyResolver CreateParameterDependencyResolver(IDictionary&lt;Type, Func&lt;object?&gt;&gt;?)
+    - object? Handle(Delegate, object?, object?, IDictionary<Type, Func<object?&gt;&gt;?)
+  - ParameterDependencyResolver class
+    - .ctor(IDictionary&lt;Type, Func&lt;object?&gt;&gt;)
+    - .ctr(IEnumerable&lt;IEventHandlerParameterResolver>, IDictionary&lt;Type, Func&lt;object?&gt;&gt;)
+
 ## v3.2.0
 
 ### Change
