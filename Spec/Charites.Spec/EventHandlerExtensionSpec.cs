@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022-2024 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -13,9 +13,9 @@ class EventHandlerExtensionSpec : FixtureSteppable
     IControllerExtension<TestElement> EventHandlerExtension { get; } = new EventHandlerExtensionTss();
 
     TestElement RootElement { get; } = new("RootElement");
-    object Controller { get; set; } = default!;
+    object Controller { get; set; } = null!;
 
-    EventHandlerBase<TestElement, EventHandlerItemTss> EventHandlerBase { get; set; } = default!;
+    EventHandlerBase<TestElement, EventHandlerItemTss> EventHandlerBase { get; set; } = null!;
 
     Action NoArgumentAssertionHandler { get; }
     Action<object> OneArgumentAssertionHandler { get; }

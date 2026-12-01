@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -11,7 +11,7 @@ class ElementInjectorSpec : FixtureSteppable
 {
     IElementInjector<TestElement> ElementInjector { get; } = new ElementInjectorTss();
 
-    TestControllers.IElementAssertController Controller { get; set; } = default!;
+    TestControllers.IElementAssertController Controller { get; set; } = null!;
     TestElement RootElement { get; }
     TestElement ChildElement1 { get; } = new("childElement1");
     TestElement ChildElement2 { get; } = new("ChildElement2");

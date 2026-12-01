@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022-2025 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -11,7 +11,7 @@ namespace Charites.Windows.Mvc;
 [Specification("EventHandlerAction Spec")]
 class EventHandlerActionSpec : FixtureSteppable
 {
-    EventHandlerAction Action { get; set; } = default!;
+    EventHandlerAction Action { get; set; } = null!;
 
     Func<Exception, bool> UnhandledExceptionHandler { get; } = Substitute.For<Func<Exception, bool>>();
 

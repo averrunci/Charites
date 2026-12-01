@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -10,7 +10,7 @@ namespace Charites.Windows.Mvc;
 [Specification("EventHandlerItem Spec")]
 class EventHandlerItemSpec : FixtureSteppable
 {
-    EventHandlerItemTss Item { get; set; } = default!;
+    EventHandlerItemTss Item { get; set; } = null!;
 
     TestElement Element { get; } = new("Element1");
     string Event { get; } = "EventRaised";

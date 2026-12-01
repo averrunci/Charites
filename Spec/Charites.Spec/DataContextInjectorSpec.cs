@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -11,7 +11,7 @@ class DataContextInjectorSpec : FixtureSteppable
 {
     IDataContextInjector DataContextInjector { get; } = new DataContextInjector();
 
-    TestControllers.IDataContextAssertController Controller { get; set; } = default!;
+    TestControllers.IDataContextAssertController Controller { get; set; } = null!;
     object DataContext { get; } = new();
 
     [Example("When a data context is attributed to the field")]
