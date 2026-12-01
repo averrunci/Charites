@@ -178,16 +178,6 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
         controllerTypeHierarchy.Reverse();
         return controllerTypeHierarchy;
     }
-    
-    /// <summary>
-    /// Retrieves event handlers from fields that are defined in the specified controller.
-    /// </summary>
-    /// <param name="controller">The controller in which event handlers are defined.</param>
-    /// <param name="element">The element that raises the event.</param>
-    /// <param name="eventHandlers">The <see cref="EventHandlerBase{TElement,TItem}"/> to add retrieved event handlers.</param>
-    [Obsolete("This method is obsolete. Use the RetrieveEventHandlersFromField(Type, object, TElement?, EventHandlerBase<TElement, TItem>) instead.")]
-    protected virtual void RetrieveEventHandlersFromField(object controller, TElement? element, EventHandlerBase<TElement, TItem> eventHandlers)
-        => RetrieveEventHandlersFromField(controller.GetType(), controller, element, eventHandlers);
 
     /// <summary>
     /// Retrieves event handlers from fields that are defined in the specified controller.
@@ -201,16 +191,6 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
             .GetFields(EventHandlerBindingFlags)
             .Where(field => field.GetCustomAttributes<EventHandlerAttribute>(true).Any())
             .ForEach(field => AddEventHandlers(field, element, handlerType => CreateEventHandler(field.GetValue(controller) as Delegate, handlerType, element), eventHandlers));
-
-    /// <summary>
-    /// Retrieves event handlers from properties that are defined in the specified controller.
-    /// </summary>
-    /// <param name="controller">The controller in which event handlers are defined.</param>
-    /// <param name="element">The element that raises the event.</param>
-    /// <param name="eventHandlers">The <see cref="EventHandlerBase{TElement,TItem}"/> to add retrieved event handlers.</param>
-    [Obsolete("This method is obsolete. Use the RetrieveEventHandlersFromProperty(Type, object, TElement?, EventHandlerBase<TElement, TItem>) instead.")]
-    protected virtual void RetrieveEventHandlersFromProperty(object controller, TElement? element, EventHandlerBase<TElement, TItem> eventHandlers)
-        => RetrieveEventHandlersFromProperty(controller.GetType(), controller, element, eventHandlers);
     
     /// <summary>
     /// Retrieves event handlers from properties that are defined in the specified controller.
@@ -229,16 +209,6 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
     /// <summary>
     /// Retrieves event handlers from methods that are defined in the specified controller.
     /// </summary>
-    /// <param name="controller">The controller in which event handlers are defined.</param>
-    /// <param name="element">The element that raises the event.</param>
-    /// <param name="eventHandlers">The <see cref="EventHandlerBase{TElement,TItem}"/> to add retrieved event handlers.</param>
-    [Obsolete("This method is obsolete. Use the RetrieveEventHandlersFromMethod(Type, object, TElement?, EventHandlerBase<TElement, TItem>) instead.")]
-    protected virtual void RetrieveEventHandlersFromMethod(object controller, TElement? element, EventHandlerBase<TElement, TItem> eventHandlers)
-        => RetrieveEventHandlersFromMethod(controller.GetType(), controller, element, eventHandlers);
-
-    /// <summary>
-    /// Retrieves event handlers from methods that are defined in the specified controller.
-    /// </summary>
     /// <param name="controllerType">Tye type of the controller.</param>
     /// <param name="controller">The controller in which event handlers are defined.</param>
     /// <param name="element">The element that raises the event.</param>
@@ -248,16 +218,6 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
             .GetMethods(EventHandlerBindingFlags)
             .Where(method => method.GetCustomAttributes<EventHandlerAttribute>(true).Any())
             .ForEach(method => AddEventHandlers(method, element, handlerType => CreateEventHandler(method, controller, handlerType, element), eventHandlers));
-
-    /// <summary>
-    /// Retrieves event handlers from methods that are defined in the specified controller.
-    /// </summary>
-    /// <param name="controller">The controller in which event handlers are defined using a naming convention (ElementName_EventName).</param>
-    /// <param name="element">The element that raises the event.</param>
-    /// <param name="eventHandlers">The <see cref="EventHandlerBase{TElement,TItem}"/> to add retrieved event handlers.</param>
-    [Obsolete("This method is obsolete. Use the RetrieveEventHandlersFromMethodUsingNamingConvention(Type, object, TElement?, EventHandlerBase<TElement, TItem>) instead.")]
-    protected virtual void RetrieveEventHandlersFromMethodUsingNamingConvention(object controller, TElement? element, EventHandlerBase<TElement, TItem> eventHandlers)
-        => RetrieveEventHandlersFromMethodUsingNamingConvention(controller.GetType(), controller, element, eventHandlers);
     
     /// <summary>
     /// Retrieves event handlers from methods that are defined in the specified controller.
@@ -322,36 +282,10 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
     /// </summary>
     /// <param name="delegate">The delegate of the method to handle the event.</param>
     /// <param name="handlerType">The type of the event handler.</param>
-    /// <returns>The delegate to handle the event.</returns>
-    [Obsolete("This method is obsolete. Use the CreateEventHandler(Delegate?, Type?, TElement?) method instead.")]
-    protected Delegate? CreateEventHandler(Delegate? @delegate, Type? handlerType)
-        => @delegate is null ? null : CreateEventHandler(@delegate.Method, @delegate.Target, handlerType);
-
-    /// <summary>
-    /// Creates an event handler with the specified delegate and type of the handler.
-    /// </summary>
-    /// <param name="delegate">The delegate of the method to handle the event.</param>
-    /// <param name="handlerType">The type of the event handler.</param>
     /// <param name="element">The element that raises the event.</param>
     /// <returns>The delegate to handle the event.</returns>
     protected Delegate? CreateEventHandler(Delegate? @delegate, Type? handlerType, TElement? element)
         => @delegate is null ? null : CreateEventHandler(@delegate.Method, @delegate.Target, handlerType, element);
-
-    /// <summary>
-    /// Creates an event handler with the specified method, target, and type of the handler.
-    /// </summary>
-    /// <param name="method">The method to handle the event.</param>
-    /// <param name="target">The target object to invoke the method to handle the event.</param>
-    /// <param name="handlerType">The type of the event handler.</param>
-    /// <returns>The delegate to handle the event.</returns>
-    [Obsolete("This method is obsolete. Use the CreateEventHandler(MethodInfo, object?, Type?, TElement?) method instead.")]
-    protected virtual Delegate? CreateEventHandler(MethodInfo method, object? target, Type? handlerType)
-    {
-        var action = CreateEventHandlerAction(method, target);
-        return action.GetType()
-            .GetMethod(nameof(EventHandlerAction.OnHandled))
-            ?.CreateDelegate(handlerType ?? typeof(Handler), action);
-    }
 
     /// <summary>
     /// Creates an event handler with the specified method, target, and type of the handler.
@@ -368,16 +302,6 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
             .GetMethod(nameof(EventHandlerAction.OnHandled))
             ?.CreateDelegate(handlerType ?? typeof(Handler), action);
     }
-
-    /// <summary>
-    /// Creates an action to handle an event with the specified method and target.
-    /// </summary>
-    /// <param name="method">The method to handle the event.</param>
-    /// <param name="target">The target object to invoke the method to handle the event.</param>
-    /// <returns>The action to handle the event.</returns>
-    [Obsolete("This method is obsolete. Use the CreateEventHandlerAction(MethodInfo, object?, TElement?) method instead.")]
-    protected virtual EventHandlerAction CreateEventHandlerAction(MethodInfo method, object? target)
-        => new(method, target, CreateParameterDependencyResolver(CreateParameterResolver(null)));
 
     /// <summary>
     /// Creates an action to handle an event with the specified method and target.

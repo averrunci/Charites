@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022-2025 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -120,21 +120,6 @@ public abstract class EventHandlerItem<TElement> where TElement : class
     /// Raises the event of the specified name.
     /// </summary>
     /// <param name="eventName">The name of the event to raise.</param>
-    /// <param name="sender">the object where the event handler is attached.</param>
-    /// <param name="e">The event data./</param>
-    /// <param name="dependencyResolver">The resolver to resolve dependencies of parameters.</param>
-    [Obsolete("This method is obsolete. Use the Raise(string, object?, object?, IEventHandlerParameterResolver) method instead.")]
-    public void Raise(string eventName, object? sender, object? e, IDictionary<Type, Func<object?>> dependencyResolver)
-    {
-        if (this.eventName != eventName || handler is null) return;
-
-        Handle(handler, sender, e, dependencyResolver);
-    }
-
-    /// <summary>
-    /// Raises the event of the specified name.
-    /// </summary>
-    /// <param name="eventName">The name of the event to raise.</param>
     /// <param name="sender">The object where the event handler is attached.</param>
     /// <param name="e">The event data.</param>
     /// <param name="preferredParameterResolver">The resolver to resolve parameters.</param>
@@ -165,25 +150,6 @@ public abstract class EventHandlerItem<TElement> where TElement : class
     /// <summary>
     /// Raises the event of the specified name asynchronously.
     /// </summary>
-    /// <param name="eventName">the name of the event to raise.</param>
-    /// <param name="sender">The object where the event handler is attached.</param>
-    /// <param name="e">The event data.</param>
-    /// <param name="dependencyResolver">The resolver to resolve dependencies of parameters.</param>
-    /// <returns>A task that represents the asynchronous raise operation.</returns>
-    [Obsolete("This method is obsolete. Use the RaiseAsync(string, object?, object?, IEventHandlerParameterResolver) method instead.")]
-    public async Task RaiseAsync(string eventName, object? sender, object? e, IDictionary<Type, Func<object?>>? dependencyResolver)
-    {
-        if (this.eventName != eventName || handler is null) return;
-
-        if (Handle(handler, sender, e, dependencyResolver) is Task task)
-        {
-            await task;
-        }
-    }
-
-    /// <summary>
-    /// Raises the event of the specified name asynchronously.
-    /// </summary>
     /// <param name="eventName">The name of the event to raise.</param>
     /// <param name="sender">The object where the event handler is attached.</param>
     /// <param name="e">The event data.</param>
@@ -197,17 +163,6 @@ public abstract class EventHandlerItem<TElement> where TElement : class
         {
             await task;
         }
-    }
-
-    /// <summary>
-    /// Creates the resolver to resolve dependencies of parameters.
-    /// </summary>
-    /// <param name="dependencyResolver">The resolver to resolve dependencies of parameter.</param>
-    /// <returns>The resolver to resolve dependencies of parameters.</returns>
-    [Obsolete("This method is obsolete. Use the CreateParameterDependencyResolver(IEventHandlerParameterResolver) method instead.")]
-    protected virtual IParameterDependencyResolver CreateParameterDependencyResolver(IDictionary<Type, Func<object?>>? dependencyResolver)
-    {
-        return dependencyResolver is null ? new ParameterDependencyResolver(parameterResolver) : new ParameterDependencyResolver(parameterResolver, dependencyResolver);
     }
 
     /// <summary>
@@ -250,21 +205,6 @@ public abstract class EventHandlerItem<TElement> where TElement : class
     /// <returns>An object containing the return value of the handler method.</returns>
     protected virtual object? Handle(Delegate handler, object? sender, object? e)
         => Handle(handler, sender, e, (IEventHandlerParameterResolver?)null);
-
-    /// <summary>
-    /// Handles the event with the specified object where the event handler is attached,
-    /// event data, and resolver to resolve dependencies of parameters.
-    /// </summary>
-    /// <param name="handler">The event handler to handle the event.</param>
-    /// <param name="sender">The object where the event handler is attached.</param>
-    /// <param name="e">The event data.</param>
-    /// <param name="dependencyResolver">The resolver to resolve dependencies of parameters.</param>
-    /// <returns>An object containing the return value of the handler method.</returns>
-    [Obsolete("This method is obsolete. Use the Handle(Delegate, object?, object?, IEventHandlerParameterResolver?) method instead.")]
-    protected virtual object? Handle(Delegate handler, object? sender, object? e, IDictionary<Type, Func<object?>>? dependencyResolver)
-        => handler.Target is EventHandlerAction eventHandlerAction ?
-            eventHandlerAction.Handle(sender, e, dependencyResolver) :
-            handler.DynamicInvoke(CreateParameterDependencyResolver(dependencyResolver).Resolve(handler.Method, sender, e));
 
     /// <summary>
     /// Handles the event with the specified object where the event handler is attached,

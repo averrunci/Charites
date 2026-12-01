@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022-2025 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -43,34 +43,6 @@ public class ParameterDependencyResolver : IParameterDependencyResolver
     {
         this.parameterResolver = parameterResolver;
         this.preferredParameterResolver = preferredParameterResolver;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ParameterDependencyResolver"/> class
-    /// with the specified resolver to resolve parameters from the dependency injection.
-    /// </summary>
-    /// <param name="dependencyInjectionResolver">The resolver to resolve parameters from the dependency injection.</param>
-    [Obsolete("This constructor is obsolete. Use the .ctor(IEnumerable<IEventHandlerParameterResolver>, IEventHandlerParameterResolver) instead.")]
-    public ParameterDependencyResolver(IDictionary<Type, Func<object?>> dependencyInjectionResolver) : this([], dependencyInjectionResolver)
-    {
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ParameterDependencyResolver"/> class
-    /// with the specified resolvers to resolve parameters.
-    /// </summary>
-    /// <param name="parameterResolver">The resolver to resolve parameters.</param>
-    /// <param name="dependencyInjectionResolver">The resolver to resolve parameters from the dependency injection.</param>
-    [Obsolete("This constructor is obsolete. Use the .ctor(IEnumerable<IEventHandlerParameterResolver>, IEventHandlerParameterResolver) instead.")]
-    public ParameterDependencyResolver(IEnumerable<IEventHandlerParameterResolver> parameterResolver, IDictionary<Type, Func<object?>> dependencyInjectionResolver)
-    {
-        this.parameterResolver = parameterResolver;
-        preferredParameterResolver = new EventHandlerParameterResolverBase(
-            new Tuple<Type, IEnumerable<IEventHandlerParameterResolver>>(
-                typeof(FromDIAttribute),
-                dependencyInjectionResolver.Select(x => new DefaultEventHandlerParameterFromDIResolver(x.Key, x.Value))
-            )
-        );
     }
 
     /// <summary>

@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -62,20 +62,6 @@ public class EventHandlerAction
     /// Handles the event with the specified source of the event, event data, and
     /// resolver to resolve dependencies of parameters.
     /// </summary>
-    /// <param name="sender">The source of teh event.</param>
-    /// <param name="e">The event data.</param>
-    /// <param name="dependencyResolver">The resolver to resolve dependencies of parameters.</param>
-    /// <returns>An object containing the return value of the invoked method.</returns>
-    [Obsolete("This method is obsolete. Use the Handle(object?, object? IParameterDependencyResolver) method instead.")]
-    public object? Handle(object? sender, object? e, IDictionary<Type, Func<object?>>? dependencyResolver)
-    {
-        return Handle(CreateParameterDependencyResolver(dependencyResolver).Resolve(method, sender, e));
-    }
-
-    /// <summary>
-    /// Handles the event with the specified source of the event, event data, and
-    /// resolver to resolve dependencies of parameters.
-    /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The event data.</param>
     /// <param name="parameterDependency">The resolver to resolve dependencies of parameters.</param>
@@ -104,17 +90,6 @@ public class EventHandlerAction
 
             return null;
         }
-    }
-
-    /// <summary>
-    /// Creates the resolver to resolve dependencies of parameters.
-    /// </summary>
-    /// <param name="dependencyResolver">The resolver to resolve dependencies of parameter.</param>
-    /// <returns>The resolver to resolve dependencies of parameters.</returns>
-    [Obsolete("This method is obsolete. The IParameterDependencyResolver is specified by a constructor.")]
-    protected virtual IParameterDependencyResolver CreateParameterDependencyResolver(IDictionary<Type, Func<object?>>? dependencyResolver)
-    {
-        return dependencyResolver is null ? new ParameterDependencyResolver() : new ParameterDependencyResolver(dependencyResolver);
     }
 
     private async void Await(Task task)

@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -98,18 +98,6 @@ public class EventHandlerBase<TElement, TItem> where TElement : class where TIte
         {
             e = args;
             return this;
-        }
-
-        /// <summary>
-        /// Resolves a parameter of the specified type using the specified resolver.
-        /// </summary>
-        /// <typeparam name="T">The type of the parameter to inject to.</typeparam>
-        /// <param name="resolver">The function to resolve the parameter of the specified type.</param>
-        /// <returns>The instance of the <see cref="Executor"/></returns>
-        [Obsolete("This method is obsolete. Use the ResolveFromDI<T>(Func<object?>) method instead.")]
-        public Executor Resolve<T>(Func<object?> resolver)
-        {
-            return ResolveFromDI<T>(resolver);
         }
 
         /// <summary>
