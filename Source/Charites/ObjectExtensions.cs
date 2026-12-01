@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -108,7 +108,7 @@ public static class ObjectExtensions
     public static void IfPresent<T1, T2, T3, T4, T5, T6, T7>(this T1? @this, T2? arg1, T3? arg2, T4? arg3, T5? arg4, T6? arg5, T7? arg6, Action<T1, T2, T3, T4, T5, T6, T7> action) { if (@this is not null && arg1 is not null && arg2 is not null && arg3 is not null && arg4 is not null && arg5 is not null && arg6 is not null) action(@this, arg1, arg2, arg3, arg4, arg5, arg6); }
 
     /// <summary>
-    /// Invokes the specified action with the specified eight parameters if the are present.
+    /// Invokes the specified action with the specified eight parameters if they are present.
     /// </summary>
     /// <typeparam name="T1">The type of the first parameter with which the action is invoked.</typeparam>
     /// <typeparam name="T2">The type of the second parameter with which the action is invoked.</typeparam>

@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -7,7 +7,7 @@ namespace Charites.Windows.Mvc;
 /// <summary>
 /// Represents a base class for a controller associated with a view that has a data context of the specified type.
 /// </summary>
-/// <typeparam name="TDataContext">The type of a data context.</typeparam>
+/// <typeparam name="TDataContext">The type of data context.</typeparam>
 public class ControllerBase<TDataContext> where TDataContext : class
 {
     /// <summary>

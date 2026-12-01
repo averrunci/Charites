@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2022-2025 Fievus
+﻿// Copyright (C) 2022-2026 Fievus
 //
 // This software may be modified and distributed under the terms
 // of the MIT license.  See the LICENSE file for details.
@@ -26,30 +26,30 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
     private readonly List<Type> parameterResolverTypes = [];
 
     /// <summary>
-    /// Adds the specified type of a resolver to resolve of parameters of an event handler.
+    /// Adds the specified type of resolver to resolve of parameters of an event handler.
     /// </summary>
-    /// <typeparam name="TResolver">The type of a resolver to resolve of parameters of an event handler.</typeparam>
+    /// <typeparam name="TResolver">The type of resolver to resolve of parameters of an event handler.</typeparam>
     public void Add<TResolver>() where TResolver : IEventHandlerParameterResolver => Add(typeof(TResolver));
 
     /// <summary>
-    /// Adds the specified type of a resolver to resolve of parameters of an event handler.
+    /// Adds the specified type of resolver to resolve of parameters of an event handler.
     /// </summary>
-    /// <param name="resolverType">The type of a resolver to resolve of parameters of an event handler.</param>
+    /// <param name="resolverType">The type of resolver to resolve of parameters of an event handler.</param>
     /// <exception cref="ArgumentException">
     /// The <paramref name="resolverType"/> does not implement the <see cref="IEventHandlerParameterResolver"/> interface.
     /// </exception>
     public void Add(Type resolverType) => AddParameterResolverType(resolverType);
 
     /// <summary>
-    /// Removes the specified type of a resolver to resolve of parameters of an event handler.
+    /// Removes the specified type of resolver to resolve of parameters of an event handler.
     /// </summary>
-    /// <typeparam name="TResolver">The type of a resolver to resolve of parameters of an event handler.</typeparam>
+    /// <typeparam name="TResolver">The type of resolver to resolve of parameters of an event handler.</typeparam>
     public void Remove<TResolver>() where TResolver : IEventHandlerParameterResolver => Remove(typeof(TResolver));
 
     /// <summary>
-    /// Removes the specified type of a resolver to resolve of parameters of an event handler.
+    /// Removes the specified type of resolver to resolve of parameters of an event handler.
     /// </summary>
-    /// <param name="resolverType">The type of a resolver to resolve of parameters of an event handler.</param>
+    /// <param name="resolverType">The type of resolver to resolve of parameters of an event handler.</param>
     public void Remove(Type resolverType) => RemoveParameterResolverType(resolverType);
 
     /// <summary>
@@ -73,9 +73,9 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
     protected abstract void AddEventHandler(TElement? element, EventHandlerAttribute eventHandlerAttribute, Func<Type?, Delegate?> handlerCreator, EventHandlerBase<TElement, TItem> eventHandlers);
 
     /// <summary>
-    /// Adds the specified type of a resolver to resolve of parameters of an event handler.
+    /// Adds the specified type of resolver to resolve of parameters of an event handler.
     /// </summary>
-    /// <param name="resolverType">The type of a resolver to resolve of parameters of an event handler.</param>
+    /// <param name="resolverType">The type of resolver to resolve of parameters of an event handler.</param>
     /// <exception cref="ArgumentException">
     /// The <paramref name="resolverType"/> does not implement the <see cref="IEventHandlerParameterResolver"/> interface,
     /// is not a class, or is an abstract.
@@ -92,9 +92,9 @@ public abstract class EventHandlerExtension<TElement, TItem> : IControllerExtens
     }
 
     /// <summary>
-    /// Removes the specified type of a resolver to resolve of parameters of an event handler.
+    /// Removes the specified type of resolver to resolve of parameters of an event handler.
     /// </summary>
-    /// <param name="resolverType">The type of a resolver to resolve of parameters of an event handler.</param>
+    /// <param name="resolverType">The type of resolver to resolve of parameters of an event handler.</param>
     protected virtual void RemoveParameterResolverType(Type resolverType) => parameterResolverTypes.Remove(resolverType);
 
 
