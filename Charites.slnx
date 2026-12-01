@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Source/Charites/Charites.csproj" />
+  <Project Path="Spec/Charites.Spec/Charites.Spec.csproj" />
+</Solution>
