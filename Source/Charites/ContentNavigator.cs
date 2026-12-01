@@ -32,12 +32,12 @@ public class ContentNavigator : IContentNavigator
     /// <summary>
     /// Gets a value that indicates whether there is at least one entry in backward navigation history.
     /// </summary>
-    protected virtual bool CanGoBackward => BackwardStack.Any();
+    protected virtual bool CanGoBackward => BackwardStack.Count > 0;
 
     /// <summary>
     /// Gets a value that indicates whether there is at least one entry in forward navigation history.
     /// </summary>
-    protected virtual bool CanGoForward => ForwardStack.Any();
+    protected virtual bool CanGoForward => ForwardStack.Count > 0;
 
     /// <summary>
     /// Gets or sets a value that indicates whether the navigation is recorded in the ForwardStack or BackwardStack.
