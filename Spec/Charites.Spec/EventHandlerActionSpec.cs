@@ -31,7 +31,7 @@ class EventHandlerActionSpec : FixtureSteppable
     {
         [typeof(IDependency1)] = () => new Dependency1Implementation(),
         [typeof(IDependency2)] = () => new Dependency2Implementation(),
-        [typeof(IDependency3)] = () => new Dependency3Implementation(),
+        [typeof(IDependency3)] = () => new Dependency3Implementation()
     };
     TestControllers.TestDataContext DataContext { get; } = new();
 
